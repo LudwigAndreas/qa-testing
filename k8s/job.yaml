@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: qa-api-tests-   # use: kubectl create -f k8s/job.yaml
+  namespace: qa                 # replace
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: tests
+          image: registry.example.com/qa-repo:latest   # replace
+          env:
+            - name: CI
+              value: "true"
+            - name: API_URL
+              value: http://backend.qa.svc.cluster.local:8080   # replace
+          envFrom:
+            - secretRef:
+                name: qa-test-credentials

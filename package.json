@@ -1,0 +1,19 @@
+{
+  "name": "qa-repo",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "check": "tsc --noEmit && eslint .",
+    "zephyr:upload": "node --env-file-if-exists=.env scripts/upload-zephyr.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "engines": { "node": ">=22.9" }
+}

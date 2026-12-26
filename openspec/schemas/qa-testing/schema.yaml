@@ -1,0 +1,46 @@
+name: qa-testing
+version: 1
+description: Test one Jira ticket - plan, cases, then Zephyr and autotests
+
+artifacts:
+  - id: test-plan
+    generates: test-plan.md
+    description: Scope, sources, risks and gaps for the ticket
+    template: test-plan.md
+    instruction: |
+      Read the Jira ticket, the dev change folder(s) for this key (including
+      test-notes.md), the system specs and the PR diffs across all repos.
+      List every source with its commit SHA. Confirm the deployed QA build
+      contains the ticket's commits; if not, record it as a blocker.
+      Give each requirement an ID (R1, R2...) and cite where it comes from.
+      Do not invent expected behavior: put anything unclear under Open questions.
+
+  - id: test-cases
+    generates: test-cases.md
+    description: Draft cases for QA review, traced to requirements
+    template: test-cases.md
+    requires: [test-plan]
+    instruction: |
+      Search Zephyr for existing cases first and mark each case new, update or
+      reuse. Every requirement needs at least one case, including negative and
+      role-access cases where relevant. Mark each case api, ui or manual.
+      Stop for QA review after writing. Do not write to Zephyr yet.
+
+  - id: tasks
+    generates: tasks.md
+    description: Checklist for applying the reviewed cases
+    template: tasks.md
+    requires: [test-cases]
+    instruction: |
+      One checkbox per action, in order: Zephyr, fixtures, tests, run, report.
+      Use "- [ ] 1.1 text" format.
+
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: |
+    Start only if QA has approved test-cases.md and Open questions has no
+    blockers. Create or update Zephyr cases, then replace the draft steps in
+    test-cases.md with the Zephyr keys. Put the key in each test title.
+    Follow the style of existing tests. Never weaken an assertion to make a
+    test pass: report the failure instead. Do not change the Jira status.

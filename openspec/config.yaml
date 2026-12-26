@@ -1,0 +1,9 @@
+schema: qa-testing
+
+context: |
+  This is the QA repository. Tests: Playwright + TypeScript.
+  System context (read-only): ../analytic-context-repo
+  Expected behavior comes from the Jira ticket and specs, never from code.
+  Code and diffs are used only to find regression risk.
+  Change name = lowercase Jira key, e.g. proj-123.
+  Never write secrets or tokens into any file.
